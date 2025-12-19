@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Main Store</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:black;
+  color:white;
+}
+
+/* SPLASH */
+#splash{
+  height:100vh;
+  display:flex;
+  justify-content:center; /* horizontal center */
+  align-items:center;     /* vertical center */
+  text-align:center;
+}
+.splash-content{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+#splash h1{
+  color:#00eaff;
+  font-size:42px;
+  animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+  from{ text-shadow:0 0 10px #00eaff }
+  to{ text-shadow:0 0 35px #00eaff }
+}
+
+/* BUTTONS */
+button{
+  background:linear-gradient(135deg,#00eaff,#005eff);
+  border:none;
+  color:white;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:6px;
+}
+
+/* CONTAINERS */
+.hidden{display:none;}
+.container{padding:15px;}
+
+/* SERIES BOX */
+.series-box{
+  border:1px solid #00eaff;
+  border-radius:18px;
+  padding:15px;
+  margin:20px 0;
+  box-shadow:0 0 25px rgba(0,234,255,.35);
+}
+.series-title{
+  text-align:center;
+  font-size:22px;
+  color:#00eaff;
+  margin-bottom:10px;
+}
+.phone-card{
+  background:#050b14;
+  padding:14px;
+  border-radius:14px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:18px;
+}
+
+/* INPUTS */
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+}
+
+/* BANK BOX */
+.bank{
+  background:#050b14;
+  padding:14px;
+  border-radius:14px;
+  margin-top:15px;
+  line-height:1.6;
+}
+
+/* "Phone with extras" box */
+.extras-box{
+  background:#050b14;
+  border-radius:14px;
+  padding:15px;
+  margin:15px 0;
+  box-shadow:0 0 15px rgba(0,234,255,.3);
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:600px){
+  .phone-card{
+    flex-direction:column;
+    gap:8px;
+    font-size:18px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-content">
+    <h1>Apex Main Store</h1>
+    <p>ලියාපදිංචි කරන ලද ආයතනයක Web පිටුවකි 🇱🇰</p>
+    <button onclick="enterCustomer()">I’m Customer</button>
+  </div>
+</div>
+
+<!-- CUSTOMER PAGE -->
+<div id="customer" class="hidden container">
+<h2 style="color:#00eaff; text-align:center;">📱 All iPhone Models</h2>
+
+<!-- Series template function will generate all phones -->
+<div id="allSeries"></div>
+
+</div>
+
+<!-- BANK PAYMENT PAGE -->
+<div id="bank" class="hidden container">
+<h2 style="color:#00eaff">🏦 Bank Payment Only</h2>
+<p id="bankPhone"></p>
+<p style="color:#ff8080">❌ Cash on Delivery නැත – Bank Payment Only ❕</p>
+<button onclick="agree()">එකගයි</button>
+<p>🚚 2 Days Fast Delivery Available</p>
+<p style="font-size:14px">📍 Shop Location : Jaffna</p>
+
+<div class="extras-box" id="extrasBox">
+<h3>Phone එක සමග ඔබට ලැබෙන දෙවල්:</h3>
+<ul>
+  <li>🎧 Headphone</li>
+  <li>🔌 Charger</li>
+  <li>📝 2 Month Warranty Paper</li>
+</ul>
+</div>
+</div>
+
+<!-- CUSTOMER DETAILS PAGE -->
+<div id="details" class="hidden container">
+<h2 style="color:#00eaff">Customer Details</h2>
+<p id="finalPhone"></p>
+
+<input id="name" placeholder="සම්පූර්ණ නම">
+<input id="address" placeholder="ලිපිනය">
+<input id="phone" placeholder="දුරකථන අංකය">
+<input id="town" placeholder="ලගම Town එක">
+
+<div class="bank">
+<b>Bank Details</b><br>
+119020232107<br>
+Branch - Wirakatiya<br>
+Name - devi d.i.<br>
+HNB BANK
+</div>
+
+<button onclick="send()">Send Order via WhatsApp</button>
+</div>
+
+<script>
+// PHONE DATA
+const phoneSeries = [
+  {series:'iPhone 5', phones:[
+    {name:'iPhone 5',price:4000},{name:'iPhone 5C',price:4500},{name:'iPhone 5S',price:5000}
+  ]},
+  {series:'iPhone 6', phones:[
+    {name:'iPhone 6',price:6000},{name:'iPhone 6 Plus',price:7000},{name:'iPhone 6S',price:6500},{name:'iPhone 6S Plus',price:7500}
+  ]},
+  {series:'iPhone 7', phones:[
+    {name:'iPhone 7',price:8000},{name:'iPhone 7 Plus',price:16000}
+  ]},
+  {series:'iPhone 8', phones:[
+    {name:'iPhone 8',price:14000},{name:'iPhone 8 Plus',price:20000}
+  ]},
+  {series:'iPhone X', phones:[
+    {name:'iPhone X',price:30000},{name:'iPhone XR',price:34000},{name:'iPhone XS',price:36000},{name:'iPhone XS Max',price:40000}
+  ]},
+  {series:'iPhone 11', phones:[
+    {name:'iPhone 11',price:36000},{name:'iPhone 11 Pro',price:44000},{name:'iPhone 11 Pro Max',price:52000}
+  ]},
+  {series:'iPhone 12', phones:[
+    {name:'iPhone 12 Mini',price:55000},{name:'iPhone 12',price:60000},{name:'iPhone 12 Pro',price:67000},{name:'iPhone 12 Pro Max',price:70000}
+  ]},
+  {series:'iPhone 13', phones:[
+    {name:'iPhone 13 Mini',price:72000},{name:'iPhone 13',price:77000},{name:'iPhone 13 Pro',price:82000},{name:'iPhone 13 Pro Max',price:92000}
+  ]},
+  {series:'iPhone 14', phones:[
+    {name:'iPhone 14',price:110000},{name:'iPhone 14 Plus',price:120000},{name:'iPhone 14 Pro',price:134000},{name:'iPhone 14 Pro Max',price:150000}
+  ]},
+  {series:'iPhone 15', phones:[
+    {name:'iPhone 15',price:160000},{name:'iPhone 15 Plus',price:170000},{name:'iPhone 15 Pro',price:180000},{name:'iPhone 15 Pro Max',price:188000}
+  ]}
+];
+
+// GENERATE SERIES HTML
+const allSeriesDiv = document.getElementById('allSeries');
+phoneSeries.forEach(series=>{
+  const sDiv = document.createElement('div');
+  sDiv.className='series-box';
+  sDiv.innerHTML=`<div class="series-title">${series.series} Series</div>`;
+  series.phones.forEach(phone=>{
+    const card = document.createElement('div');
+    card.className='phone-card';
+    card.innerHTML=`${phone.name} - Rs.${phone.price} <button onclick="order('${phone.name}')">Order</button>`;
+    sDiv.appendChild(card);
+  });
+  allSeriesDiv.appendChild(sDiv);
+});
+
+// FUNCTIONS
+function enterCustomer(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('customer').style.display='block';
+}
+
+function order(phoneName){
+  document.getElementById('customer').style.display='none';
+  document.getElementById('bank').style.display='block';
+  document.getElementById('bankPhone').innerText="📱 "+phoneName;
+  sessionStorage.setItem("phone",phoneName);
+}
+
+function agree(){
+  document.getElementById('bank').style.display='none';
+  document.getElementById('details').style.display='block';
+  document.getElementById('finalPhone').innerText="📱 "+sessionStorage.getItem("phone");
+}
+
+function send(){
+  const msg=`Phone: ${sessionStorage.getItem("phone")}
+Name: ${document.getElementById('name').value}
+Address: ${document.getElementById('address').value}
+Phone: ${document.getElementById('phone').value}
+Town: ${document.getElementById('town').value}
+Bank: 119020232107 HNB Wirakatiya`;
+  window.location.href="https://wa.me/94763287027?text="+encodeURIComponent(msg);
+}
+</script>
+</body>
+</html>
